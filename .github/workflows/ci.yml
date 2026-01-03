@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main", "develop"]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: |
+          cd web
+          npm ci || npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Typecheck
+        run: |
+          cd web
+          npx tsc --noEmit
+      - name: Lint
+        run: |
+          cd web
+          npm run lint || true
+      - name: Test
+        run: |
+          cd web
+          npm run test -- --run
+      - name: Security audit
+        continue-on-error: true
+        run: |
+          cd web
+          npm audit --audit-level=moderate || true
+      - name: Build
+        run: |
+          cd web
+          npm run build
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: web/coverage

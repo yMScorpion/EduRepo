@@ -1,0 +1,15 @@
+groups:
+  - name: latency_quantiles
+    rules:
+      - record: edurepo_api_latency_p95_ms
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job="edurepo-api"}[5m])) by (le)) * 1000
+      - record: edurepo_api_latency_p99_ms
+        expr: histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket{job="edurepo-api"}[5m])) by (le)) * 1000
+  - name: error_rates
+    rules:
+      - record: edurepo_api_error_rate
+        expr: sum(rate(http_requests_total{job="edurepo-api",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="edurepo-api"}[5m]))
+  - name: cache_metrics
+    rules:
+      - record: edurepo_cache_miss_ratio
+        expr: sum(rate(edurepo_cache_misses_total[5m])) / (sum(rate(edurepo_cache_hits_total[5m])) + sum(rate(edurepo_cache_misses_total[5m])))

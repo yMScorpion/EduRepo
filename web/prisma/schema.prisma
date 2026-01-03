@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(USER)
+  createdAt    DateTime  @default(now())
+  profile      Profile?
+  repositories Repository[]
+  sessions     Session[]
+  collaborations Collaborator[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model Profile {
+  id          Int     @id @default(autoincrement())
+  userId      Int     @unique
+  name        String
+  institution String?
+  bio         String?
+  interests   String[] @default([])
+  avatarUrl   String?
+  user        User    @relation(fields: [userId], references: [id])
+}
+
+model Repository {
+  id          Int          @id @default(autoincrement())
+  ownerId     Int
+  title       String
+  abstract    String?
+  keywords    String[]     @default([])
+  institution String?
+  docType     String?
+  year        Int?
+  visibility  Visibility   @default(PUBLIC)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  owner       User         @relation(fields: [ownerId], references: [id])
+  authors     Author[]
+  advisor     Advisor?
+  collaborators Collaborator[]
+  versions    Version[]
+  @@index([title])
+  @@index([year])
+  @@index([institution, docType])
+  @@index([visibility, createdAt])
+}
+
+model Author {
+  id            Int        @id @default(autoincrement())
+  repositoryId  Int
+  name          String
+  email         String?
+  affiliation   String?
+  isCorresponding Boolean  @default(false)
+  repository    Repository @relation(fields: [repositoryId], references: [id])
+  @@index([name])
+}
+
+model Advisor {
+  id           Int        @id @default(autoincrement())
+  repositoryId Int        @unique
+  name         String
+  email        String?
+  affiliation  String?
+  repository   Repository @relation(fields: [repositoryId], references: [id])
+}
+
+model Collaborator {
+  id           Int        @id @default(autoincrement())
+  repositoryId Int
+  userId       Int
+  role         CollaboratorRole
+  repository   Repository @relation(fields: [repositoryId], references: [id])
+  user         User       @relation(fields: [userId], references: [id])
+  @@index([repositoryId, userId])
+}
+
+model Version {
+  id           Int        @id @default(autoincrement())
+  repositoryId Int
+  tag          String
+  label        String?
+  notes        String?
+  createdBy    Int
+  createdAt    DateTime   @default(now())
+  repository   Repository @relation(fields: [repositoryId], references: [id])
+  files        File[]
+  @@unique([repositoryId, tag])
+}
+
+model File {
+  id          Int      @id @default(autoincrement())
+  versionId   Int
+  type        FileType
+  filename    String
+  mimeType    String
+  sizeBytes   Int
+  storagePath String
+  checksum    String?
+  uploadedAt  DateTime @default(now())
+  suspended   Boolean  @default(false)
+  version     Version  @relation(fields: [versionId], references: [id])
+}
+
+model AuditEvent {
+  id         Int       @id @default(autoincrement())
+  actorId    Int?
+  action     String
+  target     String?
+  meta       Json?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime  @default(now())
+  @@index([actorId, action])
+  @@index([createdAt])
+}
+
+model IdempotencyRecord {
+  id         Int       @id @default(autoincrement())
+  key        String    @unique
+  route      String
+  userId     Int?
+  statusCode Int
+  response   Json
+  expiresAt  DateTime
+  createdAt  DateTime  @default(now())
+  @@index([expiresAt])
+}
+
+model UploadIntent {
+  id          Int      @id @default(autoincrement())
+  storagePath String   @unique
+  mimeType    String
+  sizeBytes   Int
+  actorId     Int
+  token       String   @unique
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+}
+
+model FileScan {
+  id         Int      @id @default(autoincrement())
+  fileId     Int      @unique
+  status     String
+  engine     String?
+  details    String?
+  scannedAt  DateTime @default(now())
+  file       File     @relation(fields: [fileId], references: [id])
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  token     String   @unique
+  expiresAt DateTime
+  ip        String?
+  userAgent String?
+  user      User     @relation(fields: [userId], references: [id])
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  token      String   @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  user       User     @relation(fields: [userId], references: [id])
+  @@index([userId])
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum CollaboratorRole {
+  maintainer
+  contributor
+  viewer
+}
+
+enum FileType {
+  main
+  supplementary
+}

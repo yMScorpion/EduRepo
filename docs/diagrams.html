@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduRepo — Diagramas</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    h1, h2 { margin: 16px 0; }
+    .diagram { margin: 24px 0; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; overflow-x: auto; }
+    .diagram svg { width: 100%; height: auto; }
+    .note { color: #475569; font-size: 14px; }
+
+    /* Ajuste de proporção para o diagrama de Casos de Uso */
+    .diagram.usecases { min-height: 420px; }
+    .diagram.usecases svg { height: 420px; }
+    @media (min-width: 1400px) {
+      .diagram.usecases svg { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>EduRepo — Diagramas</h1>
+  <p class="note">Use o menu do navegador para salvar imagens se necessário.</p>
+
+  <h2>Casos de Uso (Visão Geral)</h2>
+  <div class="diagram mermaid usecases">
+%%{init: {"themeVariables": {"fontSize": "18px"}, "flowchart": {"nodeSpacing": 70, "rankSpacing": 180, "padding": 16}} }%%
+flowchart TB
+    %% Atores (formatos circulares para destacar)
+    actorUser((Usuário))
+    actorAdmin((Admin))
+
+    %% Agrupamentos para melhor visual
+    subgraph A[Autenticação]
+      UC_Cadastro[Cadastro/Login]
+      UC_Recuperar[Recuperar Senha]
+    end
+
+    subgraph P[Perfil e Colaboradores]
+      UC_Perfil[Gerenciar Perfil]
+      UC_Colaboradores[Gerenciar Colaboradores]
+    end
+
+    subgraph R[Repositórios e Versões]
+      UC_CriarRepo[Criar Repositório]
+      UC_Versao[Criar Versão]
+      UC_Visibilidade[Definir Visibilidade]
+    end
+
+    subgraph F[Arquivos]
+      UC_Upload[Upload de Arquivos]
+      UC_Download[Baixar Arquivos/Versões]
+    end
+
+    subgraph M[Metadados]
+      UC_EditMeta[Editar Metadados]
+      UC_Busca[Buscar por Metadados]
+    end
+
+    %% Relações simplificadas para reduzir poluição visual
+    actorUser --> A
+    actorUser --> P
+    actorUser --> R
+    actorUser --> F
+    actorUser --> M
+
+    actorAdmin --> P
+    actorAdmin --> M
+  </div>
+
+  <h2>Diagrama de Classes</h2>
+  <div class="diagram mermaid">
+classDiagram
+    class User {
+      +id: number
+      +email: string
+      +passwordHash: string
+      +role: string
+      +createdAt: Date
+    }
+
+    class Profile {
+      +id: number
+      +userId: number
+      +name: string
+      +institution: string
+      +bio: string
+      +interests: string[]
+      +avatarUrl: string
+    }
+
+    class Repository {
+      +id: number
+      +ownerId: number
+      +title: string
+      +abstract: string
+      +keywords: string[]
+      +institution: string
+      +docType: string
+      +year: number
+      +visibility: public|private
+      +createdAt: Date
+      +updatedAt: Date
+    }
+
+    class Author {
+      +id: number
+      +repositoryId: number
+      +name: string
+      +email: string
+      +affiliation: string
+      +isCorresponding: boolean
+    }
+
+    class Advisor {
+      +id: number
+      +repositoryId: number
+      +name: string
+      +email: string
+      +affiliation: string
+    }
+
+    class Collaborator {
+      +id: number
+      +repositoryId: number
+      +userId: number
+      +role: "maintainer"|"contributor"|"viewer"
+    }
+
+    class Version {
+      +id: number
+      +repositoryId: number
+      +tag: string
+      +label: string
+      +notes: string
+      +createdBy: number
+      +createdAt: Date
+    }
+
+    class File {
+      +id: number
+      +versionId: number
+      +type: "main"|"supplementary"
+      +filename: string
+      +mimeType: string
+      +sizeBytes: number
+      +storagePath: string
+      +checksum: string
+      +uploadedAt: Date
+    }
+
+    User "1" --> "1" Profile : possui
+    User "1" --> "*" Repository : owner
+    Repository "1" --> "*" Version : versões
+    Version "1" --> "*" File : arquivos
+    Repository "1" --> "*" Author : autores
+    Repository "0..1" --> "1" Advisor : orientador
+    Repository "*" --> "*" Collaborator : colaboradores
+  </div>
+
+  <h2>Diagrama Entidade-Relacionamento (ER)</h2>
+  <div class="diagram mermaid">
+erDiagram
+    USER {
+      int id PK
+      string email
+      string password_hash
+      string role
+      datetime created_at
+    }
+    PROFILE {
+      int id PK
+      int user_id FK
+      string name
+      string institution
+      string bio
+      string interests
+      string avatar_url
+    }
+    REPOSITORY {
+      int id PK
+      int owner_id FK
+      string title
+      string abstract
+      string keywords
+      string institution
+      string doc_type
+      int year
+      string visibility
+      datetime created_at
+      datetime updated_at
+    }
+    AUTHOR {
+      int id PK
+      int repository_id FK
+      string name
+      string email
+      string affiliation
+      boolean is_corresponding
+    }
+    ADVISOR {
+      int id PK
+      int repository_id FK
+      string name
+      string email
+      string affiliation
+    }
+    COLLABORATOR {
+      int id PK
+      int repository_id FK
+      int user_id FK
+      string role
+    }
+    VERSION {
+      int id PK
+      int repository_id FK
+      string tag
+      string label
+      string notes
+      int created_by FK
+      datetime created_at
+    }
+    FILE {
+      int id PK
+      int version_id FK
+      string type
+      string filename
+      string mime_type
+      int size_bytes
+      string storage_path
+      string checksum
+      datetime uploaded_at
+    }
+
+    USER ||--o| PROFILE : has
+    USER ||--o{ REPOSITORY : owns
+    REPOSITORY ||--o{ VERSION : has
+    VERSION ||--o{ FILE : has
+    REPOSITORY ||--o{ AUTHOR : has
+    REPOSITORY }o--o| ADVISOR : has
+    REPOSITORY }o--o{ COLLABORATOR : has
+  </div>
+
+  <h2>Diagrama de Arquitetura (Tecnologias)</h2>
+  <div class="diagram mermaid">
+%%{init: {"flowchart": {"nodeSpacing": 65, "rankSpacing": 120}} }%%
+flowchart LR
+    %% Agrupamentos principais
+    subgraph Client [Cliente]
+      browser[Browser]
+    end
+
+    subgraph Web [Aplicação Web]
+      next[Next.js]
+      auth[Autenticação]
+      ui[UI/Componentes]
+    end
+
+    subgraph API [Camada de API]
+      api[API Routes]
+      svcFiles[Serviço de Arquivos]
+      svcMeta[Serviço de Metadados]
+    end
+
+    subgraph Data [Dados]
+      db[(PostgreSQL)]
+      store[(Backblaze B2 Bucket)]
+      cache[(Redis Cache)]
+    end
+
+    subgraph External [Serviços Externos]
+      cdn[CDN]
+      smtp[SMTP]
+      logstack[Log Stack]
+    end
+
+    subgraph Observability [Observabilidade]
+      otel[OTel Collector]
+      traces[Jaeger Tracing]
+      metrics[Prometheus Metrics]
+      dashboards[Grafana Dashboards]
+    end
+
+    subgraph CICD [CI/CD]
+      pipeline[Pipeline]
+      build[Build]
+      deploy[Deploy]
+    end
+
+    %% Paleta por grupo (cores suaves) via classes
+    classDef client fill:#EFF6FF,stroke:#60A5FA,stroke-width:1px,color:#1E3A8A;
+    classDef web fill:#ECFDF5,stroke:#34D399,stroke-width:1px,color:#064E3B;
+    classDef api fill:#F5F3FF,stroke:#A78BFA,stroke-width:1px,color:#4C1D95;
+    classDef data fill:#FEF3C7,stroke:#F59E0B,stroke-width:1px,color:#78350F;
+    classDef external fill:#FFF1F2,stroke:#FB7185,stroke-width:1px,color:#9F1239;
+    classDef observ fill:#F0F9FF,stroke:#38BDF8,stroke-width:1px,color:#075985;
+    classDef cicd fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#0F172A;
+
+    class browser client
+    class next,auth,ui web
+    class api,svcFiles,svcMeta api
+    class db,store,cache data
+    class cdn,smtp,logstack external
+    class otel,traces,metrics,dashboards observ
+    class pipeline,build,deploy cicd
+
+    %% Fluxos principais e protocolos
+    browser -->|HTTPS| next
+    next -->|SSR/CSR| api
+    next -->|Assets| cdn
+    browser -->|HTTPS/Download| cdn
+
+    api -->|REST CRUD| db
+    api -->|Multipart/Presigned| store
+    api -->|Cache| cache
+    api -->|SMTP| smtp
+    api -->|Log Events| logstack
+
+    %% Integrações internas
+    next --> auth
+    api --> svcFiles
+    api --> svcMeta
+    svcFiles -->|Upload/Download| store
+    svcMeta -->|Indexes/Queries| db
+    store --> cdn
+
+    %% Observabilidade
+    api -->|OTel| otel
+    otel --> traces
+    otel --> metrics
+    otel --> logstack
+    dashboards -.-> traces
+    dashboards -.-> metrics
+
+    %% CI/CD
+    pipeline --> build
+    build --> deploy
+    deploy --> next
+    deploy --> api
+  </div>
+
+  <h2>Arquitetura Implementada (Infra)</h2>
+  <div class="diagram mermaid">
+%%{init: {"flowchart": {"nodeSpacing": 65, "rankSpacing": 120}} }%%
+flowchart LR
+    subgraph Web [Aplicação]
+      nextjs[Next.js]
+      api[API Routes]
+    end
+
+    subgraph Data [Dados]
+      supadb[(Supabase PostgreSQL)]
+      b2[(Backblaze B2 Bucket S3)]
+      redis[(Redis Gerenciado)]
+    end
+
+    subgraph Obs [Observabilidade]
+      otel[OTel Collector]
+      jaeger[Jaeger]
+      prom[Prometheus]
+      grafana[Grafana]
+    end
+
+    nextjs --> api
+    api --> supadb
+    api -->|URLs assinadas| b2
+    api --> redis
+    api -->|OTLP| otel
+    otel --> jaeger
+    otel --> prom
+    grafana -.-> prom
+    grafana -.-> jaeger
+  </div>
+ 
+   <hr />
+  <p class="note">Diagramas gerados com MermaidJS.</p>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "default", securityLevel: "loose", flowchart: { useMaxWidth: true, htmlLabels: true } });
+  </script>
+</body>
+</html>
