@@ -122,7 +122,7 @@ O andamento e decisões estão documentados em `docs/status.md`. Em alto nível:
 
 ---
 
-## Changelog (resumo no README)
+## Changelog 
 
 O changelog completo está em `CHANGELOG.md`. Abaixo, um resumo dos marcos recentes:
 
@@ -154,4 +154,4 @@ O changelog completo está em `CHANGELOG.md`. Abaixo, um resumo dos marcos recen
 
 ## Licença
 
-Defina a licença do projeto para facilitar adoção institucional e contribuições.
+Licença customizada `EPU v1.1`: uso pessoal apenas (indivíduo), proíbe uso por empresas/instituições, proíbe demos/hospedagem na internet e permite demos locais. Se você modificar o código e usar a versão modificada, deve submeter as melhorias ao projeto. Veja `LICENSE`.

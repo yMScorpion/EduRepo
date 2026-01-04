@@ -1,0 +1,151 @@
+EduRepo Personal Use License (EPU) v1.1
+
+Copyright (c) 2026 Isaac Valeriano Muniz
+All rights reserved.
+
+This license governs use of the EduRepo software and its source code made
+available in this repository (the "Software"). By using, copying, or
+modifying the Software, You agree to the terms below.
+
+1. Definitions
+
+   "Licensor" means the copyright holder: Isaac Valeriano Muniz.
+
+   "You" means an individual natural person acting in a personal capacity.
+
+   "Third Party" means any person or entity other than You.
+
+   "Organization" means any company, institution, school, university,
+   government entity, association, NGO, cooperative, partnership, or any
+   other legal entity or organized group, whether for-profit or not-for-profit.
+
+   "Organization Use" means any use that is by, for, at the direction of, or
+   for the benefit of an Organization, including (without limitation):
+   evaluation, internal use, classroom use, research group use, training,
+   deployment, hosting, demonstration, or integration.
+
+   "Commercial Use" means any use that is intended for commercial advantage
+   or monetary compensation, or that is connected to providing services to
+   Third Parties. For clarity, Organization Use is Commercial Use under this
+   license, even if no money is charged.
+
+   "Public Internet" means any network access that is reachable by persons
+   outside Your local physical environment or private local network,
+   including (without limitation) any access via public IP, domain name,
+   port-forwarding, tunneling services, cloud hosting, or internet-facing
+   reverse proxies.
+
+   "Local Demo" means a demonstration of the Software that is (a) performed
+   in person on a device You control, and/or (b) accessible only on a private
+   local network within the same physical location, and (c) not accessible
+   via the Public Internet.
+
+   "Hosted Use" means making the Software available to any Third Party via
+   the Public Internet, including offering it as a service (SaaS), an
+   internet-hosted demo, a managed deployment, or a shared multi-user instance.
+
+   "Distribute" means to provide the Software to any Third Party by any means,
+   including sharing source code, binaries, containers, images, build outputs,
+   or deployment artifacts, whether publicly or privately.
+
+   "Use" means to run, execute, access, interact with, display, or otherwise
+   make functional use of the Software, whether locally or over a network.
+
+   "Modification" means any change to the Software's source code, including
+   bug fixes, feature additions, refactors, ports, forks, and derivative works.
+
+   "Contribution" means a Modification submitted to the upstream project,
+   including via pull request, patch, or any method accepted by the repository.
+
+2. License Grant (Personal Use Only)
+
+   Subject to the terms of this license, the Licensor grants You a limited,
+   non-exclusive, non-transferable, revocable permission to:
+
+   (a) Use the unmodified Software solely for Personal Use; and
+   (b) make Modifications solely for Personal Use, provided You comply with
+       Section 4 (Contribution Requirement); and
+   (c) perform a Local Demo of the unmodified Software solely to individuals
+       acting in a personal capacity.
+
+3. Prohibited Uses (No Organization Use, No Commercial Use, No Internet Hosting)
+
+   Unless You have prior written permission from the Licensor, You must not:
+
+   (a) perform any Organization Use;
+   (b) perform any Commercial Use;
+   (c) perform any Hosted Use;
+   (d) Distribute the Software (original or modified) to any Third Party;
+   (e) provide accounts, access, credentials, or functionality of the Software
+       to any Third Party, except as allowed under Local Demo in Section 2(c);
+   (f) run the Software on infrastructure owned, leased, or controlled by an
+       Organization, or on behalf of an Organization, even if You are the one
+       operating it; or
+   (g) use the Software to process or store data for a Third Party.
+
+   For clarity:
+   - A demo that is reachable from the internet (even if temporary) is Hosted Use.
+   - A Local Demo is permitted only when it is not for the benefit of any
+     Organization and is not accessible via the Public Internet.
+
+4. Contribution Requirement (Condition to Use a Modified Version)
+
+   If You make any Modifications and then Use the modified Software (even
+   privately), You must submit a Contribution containing those Modifications
+   to the upstream project within 30 days of the first Use of the modified
+   Software.
+
+   This requirement is triggered by Use of a modified version. If You modify
+   the Software but never Use the modified version, this requirement is not
+   triggered.
+
+   By submitting a Contribution, You grant the Licensor a perpetual,
+   worldwide, non-exclusive, royalty-free license to use, reproduce, modify,
+   sublicense, and distribute that Contribution as part of the Software under
+   any terms chosen by the Licensor.
+
+5. Termination
+
+   Any violation of this license automatically terminates the permissions
+   granted to You. Upon termination, You must immediately cease all Use of the
+   Software and delete all copies of the Software in Your possession or
+   control.
+
+6. Examples (Non-Exhaustive)
+
+   Allowed (without needing permission), assuming no Organization Use:
+   - running the Software on Your personal computer for Your own purposes;
+   - showing the Software to friends in person on Your laptop (Local Demo);
+   - running the Software on a private local network at home for a Local Demo,
+     provided it is not reachable from the Public Internet.
+
+   Not allowed (without written permission from the Licensor):
+   - any use by a school, university, company, or government entity;
+   - a teacher or school staff evaluating the Software for adoption;
+   - hosting a demo on a VPS, cloud provider, or any internet-reachable server;
+   - exposing the Software to the internet via tunneling or port-forwarding;
+   - distributing a fork, container image, or packaged build to anyone.
+
+7. No Warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+8. Limitation of Liability
+
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE LICENSOR BE
+   LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH
+   THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+9. Miscellaneous
+
+   If any provision of this license is held unenforceable, the remaining
+   provisions remain in effect.
+
+10. Permissions
+
+   To request permission for any use outside this license (including any use
+   by or for an Organization, or any Hosted Use), contact the Licensor via the
+   repository's official channels.
